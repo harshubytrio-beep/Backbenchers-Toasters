@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Backbenchers Toasters 🔥</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+    }
+
+    header {
+      background: #1e293b;
+      padding: 20px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .container {
+      margin-top: 40px;
+    }
+
+    input {
+      padding: 10px;
+      width: 60%;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin-left: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #38bdf8;
+      color: black;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .toast-box {
+      margin-top: 30px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .toast {
+      background: #1e293b;
+      padding: 15px;
+      margin: 10px;
+      width: 60%;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    footer {
+      margin-top: 50px;
+      padding: 10px;
+      background: #1e293b;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  🔥 Backbenchers Toasters 🔥
+</header>
+
+<div class="container">
+  <h2>Drop Your Toast 😎</h2>
+  <input type="text" id="toastInput" placeholder="Write something savage...">
+  <button onclick="addToast()">Post</button>
+
+  <div class="toast-box" id="toastBox"></div>
+</div>
+
+<footer>
+  Made for Backbench Legends 😈
+</footer>
+
+<script>
+  function addToast() {
+    let input = document.getElementById("toastInput");
+    let text = input.value.trim();
+
+    if (text === "") return;
+
+    let toastBox = document.getElementById("toastBox");
+
+    let newToast = document.createElement("div");
+    newToast.className = "toast";
+    newToast.innerText = text;
+
+    toastBox.prepend(newToast);
+
+    input.value = "";
+  }
+</script>
+
+</body>
+</html>
